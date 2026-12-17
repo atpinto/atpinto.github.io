@@ -231,7 +231,9 @@ function updateClassification() {
   if (!probs) { v.textContent = '—'; v.className = 'verdict neg'; return; }
   const pos = probs[OUTCOMES.indexOf(outcome)] >= thr;
   v.textContent = pos ? `Positive for ${outcome}` : `Negative for ${outcome}`;
-  v.className = 'verdict' + (pos ? '' : ' neg');
+  // Red = result points to pathology (positive SAH/CTabnorm, or negative for norm); teal otherwise
+  const alarm = outcome === 'norm' ? !pos : pos;
+  v.className = 'verdict' + (alarm ? '' : ' neg');
 }
 
 $('#threshold').addEventListener('input', updateClassification);
