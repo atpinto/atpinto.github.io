@@ -86,8 +86,8 @@ h1{font:700 clamp(26px,3.2vw,36px)/1.08 var(--serif);margin:0;letter-spacing:-.0
 #probs.stale{opacity:.45;transition:opacity .2s}
 .note{margin:12px 0 0;font-size:15px;color:var(--warn)}
 
-.verdict{margin:16px 0 6px;padding:14px 16px;border-radius:12px;background:var(--teal-soft);font-weight:600;font-size:17px;color:var(--teal)}
-.verdict.neg{background:light-dark(#eef0f1,#1b2529);color:var(--ink)}
+.verdict{margin:16px 0 6px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:17px;background:light-dark(#fbe7e6,#3a1615);color:light-dark(#b3261e,#ff8a80);border:1px solid light-dark(#f1b8b3,#6b2620)}
+.verdict.neg{background:var(--teal-soft);color:var(--teal);border-color:light-dark(#b9d9da,#245058)}
 .slider{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin-top:16px}
 .slider label{font-weight:500}
 .slider output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}
