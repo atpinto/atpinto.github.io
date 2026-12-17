@@ -1,0 +1,368 @@
+[
+  {
+    "name": "age",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "gender",
+    "type": "factor",
+    "levels": [
+      "Female",
+      "Male"
+    ]
+  },
+  {
+    "name": "duration_symptoms",
+    "type": "factor",
+    "levels": [
+      "<24h",
+      ">3d",
+      "1-3d"
+    ]
+  },
+  {
+    "name": "onset_symptoms",
+    "type": "factor",
+    "levels": [
+      "Gradual",
+      "<1hr-not instant",
+      "Thunderclap"
+    ]
+  },
+  {
+    "name": "location_of_headache",
+    "type": "factor",
+    "levels": [
+      "Generalized",
+      "Unilateral"
+    ]
+  },
+  {
+    "name": "severity",
+    "type": "factor",
+    "levels": [
+      "Mild",
+      "Moderate",
+      "Severe"
+    ]
+  },
+  {
+    "name": "worst_headache_ever",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "head_trauma_within_last_week",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "relationship_to_exertion",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "relationship_to_sexual_activity",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "reported_neck_pain_or_stiffness",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "nausea_or_vomiting",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "syncope_loss_of_consciousness",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "photophobia_pt_reported",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "new_limb_weakness_transient_or_c",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "new_limb_paraesthesia_transient_",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "new_speech_difficulty",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "new_reported_visual_disturbance",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "subjective_fever_or_rigors",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "rash_patient_reported",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_known_current_pregnancy",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_post_partum",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_path_immun",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_any_neoplasm",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "rm_PastBenignHA",
+    "type": "factor",
+    "levels": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "name": "r_prev_stroke_tia",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_prev_sah",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_known_ic_aneurysm_w_o_sah",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_known_ic_vasc_abnorm",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_known_ic_hypertension",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_serious_intracranial_injury",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_vent_perit_shunt",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "pulse_rate",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "systolic_bp",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "temperature",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "confusion",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "gcs_overall",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "rash_clinical_exam",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "meningism",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "limited_neck_flexion",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_focal_sign_speech",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_focal_sign_limb",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_focal_sign_cerebellar",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_focal_sign_other",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "new_vision_defect",
+    "type": "factor",
+    "levels": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "name": "r_papilloedema_2",
+    "type": "factor",
+    "levels": [
+      "No papilloedema",
+      "Papilloedema"
+    ]
+  },
+  {
+    "name": "white_cell_count",
+    "type": "numeric",
+    "levels": {}
+  },
+  {
+    "name": "r_CRP",
+    "type": "numeric",
+    "levels": {}
+  }
+]

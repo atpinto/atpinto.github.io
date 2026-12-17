@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headache outcome predictions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <h1>Headache outcome predictions</h1>
+      <p class="sub">XGBoost model, evaluated in your browser
+        <button class="help" data-help="methods" aria-label="About the model">?</button></p>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="status" aria-live="polite"><i></i><span>Loading model…</span></span>
+      <button class="btn ghost" id="random" title="Fill all fields with synthetic values">Example patient</button>
+      <button class="btn ghost" id="clear">Clear</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <form id="form" autocomplete="off" novalidate>
+    <div class="form-head">
+      <span id="filled">0 of 48 entered</span>
+      <button type="button" class="link" data-help="missing">Leaving fields blank</button>
+    </div>
+    <div id="fields"></div>
+  </form>
+
+  <aside class="results" aria-label="Predictions">
+    <section class="card">
+      <div class="card-head">
+        <h2>Predicted probability</h2>
+        <button class="help" data-help="outcomes" aria-label="About the outcomes">?</button>
+      </div>
+      <div id="probs" aria-live="polite"></div>
+      <p class="note" id="example-note" hidden>Synthetic example, not a real patient</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Classify</h2>
+        <button class="help" data-help="threshold" aria-label="About thresholds">?</button>
+      </div>
+      <div class="seg wide" id="outcome" role="radiogroup" aria-label="Outcome to classify"></div>
+      <div class="verdict" id="verdict">—</div>
+
+      <div class="slider">
+        <label for="threshold">Threshold</label><output id="threshold-value"></output>
+        <input type="range" id="threshold" min="0" max="1000" value="500" step="1">
+      </div>
+      <div class="slider">
+        <label for="sensitivity">Sensitivity</label><output id="sensitivity-value"></output>
+        <input type="range" id="sensitivity" min="0" max="100" step="0.1">
+      </div>
+      <div class="slider">
+        <label for="specificity">Specificity</label><output id="specificity-value"></output>
+        <input type="range" id="specificity" min="0" max="100" step="0.1">
+      </div>
+      <p class="counts" id="counts"></p>
+    </section>
+  </aside>
+</main>
+
+<div id="mini" aria-hidden="true"></div>
+
+<dialog id="dialog">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button class="x" id="dlg-close" aria-label="Close">×</button></div>
+  <div id="dlg-body"></div>
+</dialog>
+
+<template id="help-methods">
+  <h2>Model methods</h2>
+  <p>A three-class XGBoost classifier with outcome levels SAH, CTabnorm and norm, fitted to the study dataset.</p>
+  <p>The training script used a stratified 50:50 training/test split. Hyperparameters were chosen on the training data by 10-fold cross-validation with multiclass log loss and early stopping; the final model was fitted to the training set.</p>
+  <p>48 predictors. Categorical predictors use the training design matrix and missing values are passed to the model. CT/CTA performed was excluded as a predictor.</p>
+  <p>The exported trees are evaluated with R (webR) in your browser. No data leaves your device.</p>
+</template>
+<template id="help-missing">
+  <h2>Leaving fields blank</h2>
+  <p>Any field can be left blank when the value is unknown. Blank values are passed to the model as missing, and XGBoost routes them down each tree’s learned default branch.</p>
+  <p>For Yes/No items, click the selected option again to return it to blank.</p>
+</template>
+<template id="help-outcomes">
+  <h2>Outcomes</h2>
+  <p><b>SAH</b>: subarachnoid haemorrhage.</p>
+  <p><b>CTabnorm</b> and <b>norm</b>: the remaining outcome labels in the study model.</p>
+  <p>The three probabilities sum to 100%. Predictions update as you enter values.</p>
+</template>
+<template id="help-threshold">
+  <h2>Thresholds</h2>
+  <p>Choose an outcome, then set a probability threshold. The patient is classified as positive when their predicted probability is at or above it.</p>
+  <p>The sensitivity and specificity sliders move the threshold to the value that achieves the target.</p>
+  <p>These estimates use all 5,290 study records, <b>including the training cases</b>. They are optimistic and are not independent validation.</p>
+</template>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
